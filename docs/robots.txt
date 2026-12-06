@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heyafsar.github.io/flocci-chat-showcase/sitemap.xml

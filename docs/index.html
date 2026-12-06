@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flocci Chat - Source-Grounded AI Support with Actions &amp; Live Human Takeover</title>
+  <meta name="description" content="Embeddable AI customer support trained on your website, rendered SPA pages, and files, with HMAC identity, custom API actions, and real-time human takeover.">
+  <link rel="canonical" href="https://heyafsar.github.io/flocci-chat-showcase/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flocci Chat - Turn Product Knowledge into Customer Support">
+  <meta property="og:description" content="Three-way knowledge ingestion (crawl, passive SPA DOM, uploads), HMAC-verified identity, custom API actions, and zero-credit live human takeover.">
+  <meta property="og:url" content="https://heyafsar.github.io/flocci-chat-showcase/">
+  <meta property="og:image" content="https://heyafsar.github.io/flocci-chat-showcase/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flocci Chat - Source-Grounded AI Support &amp; Live Human Handoff">
+  <meta name="twitter:description" content="Embeddable AI support with passive SPA capture, HMAC customer identity, custom API actions, and live two-way human takeover.">
+  <meta name="twitter:image" content="https://heyafsar.github.io/flocci-chat-showcase/cover.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Flocci Technologies",
+        "url": "https://flocci.in"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Flocci Chat",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://chat.flocci.in",
+        "description": "Embeddable AI customer support assistant and live operator inbox featuring passive SPA DOM ingestion, hybrid semantic and lexical retrieval, HMAC identity verification, custom API actions, and real-time human takeover.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR",
+          "description": "Free to start with 500 credits on workspace creation. 1 credit per answered AI message; 0 credits during human takeover."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Flocci Chat learn from single-page applications (SPAs)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alongside sitemap crawling and manual file uploads, Flocci Chat supports passive rendered-DOM ingestion where the embedded widget submits the fully rendered page content as visitors browse."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Flocci Chat charge AI credits during human takeover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Once an operator replies or enables human takeover, the AI assistant pauses automatically and human-mode messages cost 0 credits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Flocci Chat verify logged-in users and call our backend APIs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use flocciChat.identify(user, hmac) for HMAC-SHA256 verification, flocciChat.setContext() for live screen state, and custom actions in the dashboard to query your APIs with verified end-user headers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f3f0e8;
+      --ink: #141821;
+      --muted: #4b5563;
+      --border: #e5e0d5;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-ink: #ffffff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 249, 246, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--ink); letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.94rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { text-decoration: none; opacity: 0.94; }
+    .hero { padding: 48px 0 32px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+    }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 720px; margin: 0 0 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .media-frame {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgba(20, 24, 33, 0.05);
+    }
+    .media-frame img { display: block; width: 100%; height: auto; }
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.7rem; letter-spacing: -0.02em; margin: 0 0 14px; }
+    h3 { font-size: 1.18rem; margin: 0 0 8px; }
+    p { margin: 0 0 14px; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card-alt { background: var(--surface-alt); }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://chat.flocci.in">Flocci Chat</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#storyboard">Storyboard</a>
+        <a href="#guide">Functional Guide</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#comparison">Comparison</a>
+        <a href="llms.txt">llms.txt</a>
+      </nav>
+      <a class="btn btn-primary" href="https://chat.flocci.in">Open Chat</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top: none;">
+      <span class="eyebrow">Flocci Flagship Product</span>
+      <h1>Turn product knowledge into powerful customer support.</h1>
+      <p class="lead">Embeddable AI support trained on your website, rendered single-page app pages, and uploaded files, with HMAC identity, custom API actions, and real-time human takeover.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://chat.flocci.in">Launch Flocci Chat</a>
+        <a class="btn" href="https://account.flocci.in/plans">Free Credits &amp; Plans</a>
+        <a class="btn" href="https://github.com/heyAfsar/flocci-chat-showcase">GitHub Repository</a>
+      </div>
+      <div class="media-frame">
+        <img src="cover.png" alt="Flocci Chat cover">
+      </div>
+    </section>
+
+    <section id="storyboard">
+      <h2>A Day Inside Flocci Chat</h2>
+      <div class="grid">
+        <div class="card card-alt">
+          <h3>Before: Blind Crawlers &amp; Generic FAQs</h3>
+          <p>A logged-in customer hits a billing snag inside your web app. Your old chatbot only crawled your public sitemap, knows nothing about logged-in screens, cannot verify who is asking, and forces them into an email queue while you pay steep per-seat helpdesk fees.</p>
+        </div>
+        <div class="card">
+          <h3>After: Passive SPA Learning &amp; Live Handoff</h3>
+          <p>Flocci Chat learns from your rendered SPA pages via passive DOM ingestion, verifies the customer via <code>identify()</code>, reads live screen state via <code>setContext()</code>, checks order status with custom API actions, and streams live human replies at 0 AI credits when escalated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <h2>Customer-Facing Functional Guide</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Three-Way Ingestion</h3>
+          <ul>
+            <li><strong>Operator Crawl:</strong> Sitemap, <code>robots.txt</code>, <code>llms.txt</code>, and docs URLs.</li>
+            <li><strong>Passive DOM Capture:</strong> Widget submits rendered SPA pages automatically.</li>
+            <li><strong>Manual Upload:</strong> Upload guides, PDFs, and internal policies.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hybrid Retrieval &amp; Policy</h3>
+          <ul>
+            <li><strong>Semantic + Lexical Search:</strong> Matches paraphrased questions to the right policy.</li>
+            <li><strong>Answer Policy Engine:</strong> Persona, confidence thresholds, and honest fallbacks.</li>
+            <li><strong>Live Web Search:</strong> Optional cited web search for time-sensitive questions.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Identity &amp; Agentic Actions</h3>
+          <ul>
+            <li><strong>HMAC Verification:</strong> <code>flocciChat.identify(user, hmac)</code> prevents spoofing.</li>
+            <li><strong>Live Screen Context:</strong> <code>flocciChat.setContext(...)</code> grounds answers in the current view.</li>
+            <li><strong>Custom Actions:</strong> Built-in ticket tools plus custom API endpoints with verified end-user headers.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Live Human Takeover</h3>
+          <ul>
+            <li><strong>Two-Way Streaming:</strong> Instant messages between widget, inbox, and email share links.</li>
+            <li><strong>Automatic Bot Pause:</strong> Bot steps back the moment an operator replies.</li>
+            <li><strong>Zero Credits in Human Mode:</strong> 0 AI credits charged while humans handle the thread.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <h2>Flocci Ecosystem Perspective</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Sibling Products</h3>
+          <p>Powers live support across <a href="https://flocci.in">flocci.in</a> and integrates with <strong>Flocci Recall</strong> so users can search their own saved knowledge alongside web search.</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Graph &amp; Search</h3>
+          <p>Emits <code>chat.message.answered</code>, <code>chat.handoff.created</code>, <code>chat.action.executed</code>, and <code>chat.takeover.changed</code> without exposing message text, and reads Flocci Graph to answer cross-app activity questions for authorized workspaces.</p>
+        </div>
+        <div class="card">
+          <h3>Account &amp; Credit Wallet</h3>
+          <p>Free to start at <a href="https://account.flocci.in/plans">account.flocci.in/plans</a> with 500 free credits on workspace creation (plus Founders Gift). Metered at 1 credit per answered AI message; 0 credits in human takeover.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h2>Flocci Chat vs. Competitors</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Flocci Chat</th>
+              <th>Intercom (Fin AI)</th>
+              <th>Zendesk AI</th>
+              <th>Chatbase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SPA Knowledge Capture</td>
+              <td>Passive rendered-DOM + crawl + uploads</td>
+              <td>Help-center crawl</td>
+              <td>Help-center articles</td>
+              <td>Sitemap crawl + uploads</td>
+            </tr>
+            <tr>
+              <td>Identity &amp; Screen Context</td>
+              <td>HMAC-SHA256 + live <code>setContext()</code></td>
+              <td>Paid-tier verification</td>
+              <td>Enterprise JWT/SSO</td>
+              <td>Anonymous by default</td>
+            </tr>
+            <tr>
+              <td>Custom API Actions</td>
+              <td>Built-in tickets + custom dashboard APIs</td>
+              <td>Custom Actions add-on</td>
+              <td>Integrations tier</td>
+              <td>Limited webhooks</td>
+            </tr>
+            <tr>
+              <td>Human Takeover Cost</td>
+              <td>Live two-way stream; 0 AI credits</td>
+              <td>Per-seat + per-resolution fee</td>
+              <td>Per-agent + AI add-on</td>
+              <td>No built-in live inbox</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Product Showcase</h2>
+      <div class="media-frame">
+        <img src="hero.png" alt="Flocci Chat showcase">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>&copy; 2026 Flocci Technologies. Part of <a href="https://flocci.in">flocci.in</a>.</div>
+      <div>
+        <a href="https://chat.flocci.in">chat.flocci.in</a> &middot;
+        <a href="https://account.flocci.in/plans">account.flocci.in/plans</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

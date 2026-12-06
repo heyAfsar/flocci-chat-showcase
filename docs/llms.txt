@@ -1,0 +1,21 @@
+# Flocci Chat
+
+> Turn product knowledge into powerful customer support.
+
+Flocci Chat (https://chat.flocci.in) is an embeddable AI customer support assistant and live-handoff inbox built by Flocci Technologies.
+
+## Links
+- Live App: https://chat.flocci.in
+- Documentation: https://heyafsar.github.io/flocci-chat-showcase/
+- Flocci Ecosystem: https://flocci.in
+- Plans & Free Credits: https://account.flocci.in/plans
+
+## Core Capabilities
+- Three-Way Knowledge Ingestion: Operator crawl (sitemap, robots.txt, llms.txt, docs), passive rendered-DOM ingestion for single-page apps, and manual file uploads.
+- Hybrid Retrieval & Answer Policy Engine: Combines semantic vector search and lexical matching with reranking, configurable persona, confidence thresholds, and honest grounded fallbacks.
+- Identity & Live Context: HMAC-SHA256 customer verification via flocciChat.identify(user, hmac) and live screen state via flocciChat.setContext(...).
+- Agentic Custom Actions: Built-in support ticket tools (create_support_ticket, get_my_support_tickets) plus tenant-configured API actions with verified end-user headers.
+- Live Web Search: Optional web search with source citations.
+- Real-Time Human Takeover: Live two-way streaming between visitor widget and operator inbox or shareable email link. Automatic bot pause and 0 AI credits charged during human mode.
+- Flocci Graph Integration: Emits chat.message.answered, chat.handoff.created, chat.action.executed, and chat.takeover.changed (zero message text stored in Graph) and reads Flocci Graph for cross-app activity grounding in authorized workspaces.
+- Pricing: Free to start with 500 free credits on workspace creation (plus Founders Gift). 1 credit per answered AI message; 0 credits in human takeover.
